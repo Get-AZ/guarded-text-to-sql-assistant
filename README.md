@@ -32,12 +32,16 @@ A role-aware Text-to-SQL assistant and evaluation harness built with Python, SQL
 
 ```text
 guarded-text-to-sql-assistant/
-â”œâ”€â”€ README.md
-â”œâ”€â”€ .gitignore
-â”œâ”€â”€ src/
-â”‚   â”œâ”€â”€ __init__.py
-â”‚   â”œâ”€â”€ guardrails.py
-â”‚   â””â”€â”€ evaluator.py
-â”œâ”€â”€ guarded_text_to_sql_eval.ipynb
-â”œâ”€â”€ guarded_text_to_sql_16cases.csv
-â””â”€â”€ guarded_text_to_sql_eval_summary.json
+├── README.md
+├── .gitignore
+├── assets/
+│   └── banner.png
+├── src/
+│   ├── __init__.py
+│   ├── guardrails.py
+│   └── evaluator.py
+├── tests/
+│   └── test_guardrails.py
+├── guarded_text_to_sql_eval.ipynb
+├── guarded_text_to_sql_16cases.csv
+└── guarded_text_to_sql_eval_summary.json
