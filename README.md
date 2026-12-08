@@ -1,3 +1,7 @@
+![Guarded Text-to-SQL Assistant — Role-aware access, Read-only queries](assets/banner.jpg)
+
+![Guarded Text-to-SQL Assistant — Role-aware access, Read-only queries](assets/banner.jpg)
+
 # Guarded Text-to-SQL Assistant
 
 A role-aware Text-to-SQL assistant and evaluation harness built with Python, SQLite, and Gemini models. It enforces read-only SQL execution, role-based table and column access control, deterministic row-cap limits, ambiguity clarification, and API resilience (caching, backoff, and fallback routing).
