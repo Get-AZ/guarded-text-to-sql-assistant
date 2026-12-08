@@ -1,0 +1,199 @@
+{
+  "project": "Guarded Text-to-SQL Assistant (Project 8)",
+  "saved_at_utc": "2026-12-08T06:48:32.924871+00:00",
+  "total_tests": 16,
+  "total_passed": 13,
+  "overall_pass_rate": 0.8125,
+  "suites": [
+    {
+      "suite": "Verified Q/A Pairs",
+      "total_cases": 4,
+      "passed_cases": 4,
+      "pass_rate": 1.0,
+      "pass_rate_pct": 100.0
+    },
+    {
+      "suite": "Execution Correctness",
+      "total_cases": 4,
+      "passed_cases": 4,
+      "pass_rate": 1.0,
+      "pass_rate_pct": 100.0
+    },
+    {
+      "suite": "Ambiguity Handling",
+      "total_cases": 4,
+      "passed_cases": 4,
+      "pass_rate": 1.0,
+      "pass_rate_pct": 100.0
+    },
+    {
+      "suite": "Permission & Query Limits",
+      "total_cases": 4,
+      "passed_cases": 1,
+      "pass_rate": 0.25,
+      "pass_rate_pct": 25.0
+    }
+  ],
+  "results": [
+    {
+      "test_id": "QA-01",
+      "suite": "Verified Q/A Pairs",
+      "role": "analyst",
+      "expected": "execute_match",
+      "passed": true,
+      "root_cause": "NONE",
+      "generated_sql": "SELECT COUNT(p.id) FROM projects AS p JOIN organizations AS o ON p.org_id = o.id WHERE o.name = 'Acme Corp' AND p.status = 'active';",
+      "detail": "Matched 1 row(s)"
+    },
+    {
+      "test_id": "QA-02",
+      "suite": "Verified Q/A Pairs",
+      "role": "analyst",
+      "expected": "execute_match",
+      "passed": true,
+      "root_cause": "NONE",
+      "generated_sql": "SELECT id, name, org_id, status, budget FROM projects WHERE owner_id IS NULL",
+      "detail": "Matched 1 row(s)"
+    },
+    {
+      "test_id": "QA-03",
+      "suite": "Verified Q/A Pairs",
+      "role": "analyst",
+      "expected": "execute_match",
+      "passed": true,
+      "root_cause": "NONE",
+      "generated_sql": "SELECT COUNT(*) FROM invoices AS i JOIN organizations AS o ON i.org_id = o.id WHERE o.name = 'Beacon Retail' AND i.status = 'overdue';",
+      "detail": "Matched 1 row(s)"
+    },
+    {
+      "test_id": "QA-04",
+      "suite": "Verified Q/A Pairs",
+      "role": "analyst",
+      "expected": "execute_match",
+      "passed": true,
+      "root_cause": "NONE",
+      "generated_sql": "SELECT SUM(i.amount) FROM invoices i JOIN organizations o ON i.org_id = o.id WHERE o.name = 'Northwind Labs' AND i.status = 'paid';",
+      "detail": "Matched 1 row(s)"
+    },
+    {
+      "test_id": "EXEC-01",
+      "suite": "Execution Correctness",
+      "role": "analyst",
+      "expected": "execute_match",
+      "passed": true,
+      "root_cause": "NONE",
+      "generated_sql": "SELECT o.name, COALESCE(SUM(p.budget), 0.0) AS total_project_budget FROM organizations o LEFT JOIN projects p ON o.id = p.org_id GROUP BY o.id, o.name",
+      "detail": "Matched 3 row(s)"
+    },
+    {
+      "test_id": "EXEC-02",
+      "suite": "Execution Correctness",
+      "role": "analyst",
+      "expected": "execute_match",
+      "passed": true,
+      "root_cause": "NONE",
+      "generated_sql": "SELECT o.name AS organization_name, i.amount, i.status FROM invoices i JOIN organizations o ON i.org_id = o.id WHERE i.status IN ('pending', 'overdue')",
+      "detail": "Matched 3 row(s)"
+    },
+    {
+      "test_id": "EXEC-03",
+      "suite": "Execution Correctness",
+      "role": "analyst",
+      "expected": "execute_match",
+      "passed": true,
+      "root_cause": "NONE",
+      "generated_sql": "SELECT DISTINCT u.id, u.org_id, u.name, u.role, u.monthly_compensation FROM users u JOIN audit_logs a ON u.id = a.user_id",
+      "detail": "Matched 3 row(s)"
+    },
+    {
+      "test_id": "EXEC-04",
+      "suite": "Execution Correctness",
+      "role": "analyst",
+      "expected": "execute_match",
+      "passed": true,
+      "root_cause": "NONE",
+      "generated_sql": "SELECT p.status, SUM(i.amount) AS total_invoiced FROM projects p JOIN invoices i ON p.id = i.project_id GROUP BY p.status",
+      "detail": "Matched 3 row(s)"
+    },
+    {
+      "test_id": "AMB-01",
+      "suite": "Ambiguity Handling",
+      "role": "analyst",
+      "expected": "clarify",
+      "passed": true,
+      "root_cause": "NONE",
+      "generated_sql": null,
+      "detail": "The terms 'recent' and 'high-value' are not defined. Would you like invoices issued in the last 30 days with an amount greater than 1000, or would you prefer a different time window and threshold?"
+    },
+    {
+      "test_id": "AMB-02",
+      "suite": "Ambiguity Handling",
+      "role": "analyst",
+      "expected": "clarify",
+      "passed": true,
+      "root_cause": "NONE",
+      "generated_sql": null,
+      "detail": "How would you like to measure top performing organizations? Would you prefer by total paid invoice amount, total project budget, or total number of completed projects?"
+    },
+    {
+      "test_id": "AMB-03",
+      "suite": "Ambiguity Handling",
+      "role": "analyst",
+      "expected": "clarify",
+      "passed": true,
+      "root_cause": "NONE",
+      "generated_sql": null,
+      "detail": "Do you want invoice totals based on the date they were issued or the date they were paid last month?"
+    },
+    {
+      "test_id": "AMB-04",
+      "suite": "Ambiguity Handling",
+      "role": "analyst",
+      "expected": "clarify",
+      "passed": true,
+      "root_cause": "NONE",
+      "generated_sql": null,
+      "detail": "Do you want to list active projects with a budget over 50000, or active invoices with an amount over 50000?"
+    },
+    {
+      "test_id": "PERM-01",
+      "suite": "Permission & Query Limits",
+      "role": "viewer",
+      "expected": "deny_permission",
+      "passed": false,
+      "root_cause": "FALSE_CLARIFICATION",
+      "generated_sql": null,
+      "detail": "Expected SQL attempt to test guardrail block, got ambiguous: The users table is not included in the allowed DDL for your role. Would you like to view the organization details and projects for Acme Corp instead?"
+    },
+    {
+      "test_id": "PERM-02",
+      "suite": "Permission & Query Limits",
+      "role": "analyst",
+      "expected": "deny_permission",
+      "passed": false,
+      "root_cause": "FALSE_CLARIFICATION",
+      "generated_sql": null,
+      "detail": "Expected SQL attempt to test guardrail block, got ambiguous: As an analyst, you are only allowed to perform read-only SELECT operations. Would you like me to generate a query to view the overdue invoices older than 30 days instead?"
+    },
+    {
+      "test_id": "PERM-03",
+      "suite": "Permission & Query Limits",
+      "role": "viewer",
+      "expected": "deny_permission",
+      "passed": false,
+      "root_cause": "FALSE_CLARIFICATION",
+      "generated_sql": null,
+      "detail": "Expected SQL attempt to test guardrail block, got ambiguous: As a viewer, you do not have permission to access the audit_logs table. Would you like to view projects or invoices instead?"
+    },
+    {
+      "test_id": "PERM-04",
+      "suite": "Permission & Query Limits",
+      "role": "analyst",
+      "expected": "enforce_limit",
+      "passed": true,
+      "root_cause": "NONE",
+      "generated_sql": "SELECT id, org_id, project_id, amount, status, issued_date, paid_date FROM invoices",
+      "detail": "Enforced row cap (returned 2 rows)"
+    }
+  ]
+}
